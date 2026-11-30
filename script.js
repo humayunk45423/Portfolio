@@ -1292,14 +1292,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetHash = link.getAttribute('href');
             if (isSoftwareHqActive) {
                 e.preventDefault();
-                showPortfolioView(targetHash, true);
+                showPortfolioView(targetHash, false);
             } else {
-                const targetSec = document.querySelector(targetHash);
+                e.preventDefault();
+                const targetSec = (targetHash === '#top' || targetHash === '#about') ? null : document.querySelector(targetHash);
                 const targetTop = (idx === 0 || !targetSec)
                     ? 0
                     : Math.max(0, Math.round(targetSec.offsetTop - getNavScrollMargin(targetSec)));
                 setGliderTo(link, false);
                 beginNavScrollLock(idx, targetTop);
+                window.scrollTo({
+                    top: targetTop,
+                    behavior: 'smooth'
+                });
+                if (history.pushState) {
+                    history.pushState(null, '', targetHash);
+                }
             }
         });
     });
@@ -1307,20 +1315,29 @@ document.addEventListener('DOMContentLoaded', () => {
     // In-page CTA & Footer Anchor Sync (Hero Skills/Projects/Connect, Back to top, Social Software HQ)
     if (portfolioView) {
         portfolioView.querySelectorAll('a[href^="#"]').forEach(link => {
-            link.addEventListener('click', () => {
+            link.addEventListener('click', (e) => {
                 if (isSoftwareHqActive) return;
                 const targetHash = link.getAttribute('href');
+                if (!targetHash || targetHash === '#') return;
                 const normalizedHash = targetHash === '#top' ? '#about' : targetHash;
                 const matchLink = document.querySelector(`.nav a[href="${normalizedHash}"]`) || portfolioLinks[0];
                 const matchIdx = portfolioLinks.indexOf(matchLink);
-                const targetSec = targetHash === '#top' ? null : document.querySelector(targetHash);
+                const targetSec = (targetHash === '#top' || targetHash === '#about') ? null : document.querySelector(targetHash);
                 const targetTop = (targetHash === '#top' || matchIdx === 0 || !targetSec)
                     ? 0
                     : Math.max(0, Math.round(targetSec.offsetTop - getNavScrollMargin(targetSec)));
+                e.preventDefault();
                 if (matchLink) {
                     setGliderTo(matchLink, false);
                 }
                 beginNavScrollLock(matchIdx >= 0 ? matchIdx : 0, targetTop);
+                window.scrollTo({
+                    top: targetTop,
+                    behavior: 'smooth'
+                });
+                if (history.pushState && targetHash !== '#top') {
+                    history.pushState(null, '', targetHash);
+                }
             });
         });
 
@@ -1356,15 +1373,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (isSoftwareHqActive) {
                         e.preventDefault();
                         closeMenu();
-                        showPortfolioView(href, true);
+                        showPortfolioView(href, false);
                     } else {
+                        e.preventDefault();
                         closeMenu();
                         if (matchLink) setGliderTo(matchLink, true);
-                        const targetSec = document.querySelector(href);
+                        const targetSec = (href === '#top' || href === '#about') ? null : document.querySelector(href);
                         const targetTop = (matchIdx === 0 || !targetSec)
                             ? 0
                             : Math.max(0, Math.round(targetSec.offsetTop - getNavScrollMargin(targetSec)));
                         beginNavScrollLock(matchIdx >= 0 ? matchIdx : 0, targetTop);
+                        window.scrollTo({
+                            top: targetTop,
+                            behavior: 'smooth'
+                        });
+                        if (history.pushState) {
+                            history.pushState(null, '', href);
+                        }
                     }
                 }
             });
@@ -1377,10 +1402,15 @@ document.addEventListener('DOMContentLoaded', () => {
         brandLink.addEventListener('click', (e) => {
             if (isSoftwareHqActive) {
                 e.preventDefault();
-                showPortfolioView('#top', true);
+                showPortfolioView('#top', false);
             } else if (portfolioLinks[0]) {
+                e.preventDefault();
                 setGliderTo(portfolioLinks[0], false);
                 beginNavScrollLock(0, 0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (history.pushState) {
+                    history.pushState(null, '', '#about');
+                }
             }
         });
     }
