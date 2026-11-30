@@ -425,9 +425,9 @@
                 flex-direction: column;
                 align-items: stretch;
                 box-sizing: border-box;
-                transition: max-height 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-                            border-radius 0.28s ease,
-                            box-shadow 0.28s ease;
+                transition: max-height 0.48s cubic-bezier(0.25, 1, 0.35, 1),
+                            border-radius 0.38s ease,
+                            box-shadow 0.38s ease;
                 contain: layout;
             }
 
@@ -439,9 +439,9 @@
                 max-height: 720px;
                 border-radius: 32px;
                 box-shadow: 0 16px 44px -8px rgba(0, 0, 0, 0.32);
-                transition: max-height 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-                            border-radius 0.32s ease,
-                            box-shadow 0.32s ease;
+                transition: max-height 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+                            border-radius 0.34s ease,
+                            box-shadow 0.34s ease;
             }
 
             html[data-theme="dark"] .nav-wrap.menu-open {
@@ -1027,9 +1027,9 @@
             visibility: hidden;
             pointer-events: none;
             transform: translate3d(0, -10px, 0);
-            transition: opacity 0.2s ease,
-                        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                        visibility 0s linear 0.25s;
+            transition: opacity 0.32s ease 0.04s,
+                        transform 0.42s cubic-bezier(0.25, 1, 0.35, 1),
+                        visibility 0s linear 0.48s;
             will-change: transform, opacity;
         }
 
@@ -1047,8 +1047,8 @@
             visibility: visible;
             pointer-events: auto;
             transform: translate3d(0, 0, 0);
-            transition: opacity 0.28s ease 0.08s,
-                        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
+            transition: opacity 0.3s ease 0.1s,
+                        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
                         visibility 0s linear 0s;
         }
 
