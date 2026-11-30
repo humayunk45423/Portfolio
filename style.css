@@ -2656,14 +2656,17 @@
             }
 
             .service-icon {
-                width: 2.25rem;
-                height: 2.25rem;
-                font-size: 1.1rem;
+                width: 2.4rem;
+                height: 2.4rem;
+                font-size: 1rem;
                 margin-bottom: 0.75rem;
-                border-radius: 0.6rem;
+                border-radius: 0.75rem;
                 margin-left: 0;
                 margin-right: auto;
                 align-self: flex-start;
+                display: grid;
+                place-items: center;
+                box-shadow: 0 8px 20px -4px var(--soft);
             }
 
             .chips {
@@ -2726,17 +2729,17 @@
             }
 
             .service-icon {
-                aspect-ratio: 1;
-                width: 2rem;
-                height: auto;
+                width: 2.4rem;
+                height: 2.4rem;
                 font-size: 1rem;
-                margin-bottom: 0.5rem;
-                border-radius: 0.6rem;
+                margin-bottom: 0.75rem;
+                border-radius: 0.75rem;
                 display: grid;
                 place-items: center;
                 margin-left: 0;
                 margin-right: auto;
                 align-self: flex-start;
+                box-shadow: 0 8px 20px -4px var(--soft);
             }
 
             .chips {
@@ -2989,9 +2992,17 @@
             }
 
             .service-icon {
+                width: 2.4rem;
+                height: 2.4rem;
+                font-size: 1rem;
+                border-radius: 0.75rem;
+                margin-bottom: 0.75rem;
                 margin-left: 0;
                 margin-right: auto;
                 align-self: flex-start;
+                display: grid;
+                place-items: center;
+                box-shadow: 0 8px 20px -4px var(--soft);
             }
 
             .project-visual-head {

@@ -3,14 +3,14 @@
  * Stale-while-revalidate & Cache-first offline PWA architecture.
  */
 
-const CACHE_NAME = 'hk-portfolio-v46';
+const CACHE_NAME = 'hk-portfolio-v47';
 const CORE_ASSETS = [
     './',
     './files',
-    './style.css?v=46',
-    './files.css?v=46',
-    './script.js?v=46',
-    './files.js?v=46',
+    './style.css?v=47',
+    './files.css?v=47',
+    './script.js?v=47',
+    './files.js?v=47',
     './site.webmanifest',
     './assets/site-images/Logo-Animation.webp',
     './assets/site-images/refined.webp',
