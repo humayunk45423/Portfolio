@@ -862,9 +862,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let cachedSectionMetrics = [];
 
     const getNavScrollMargin = (sec) => {
-        if (!sec) return 96;
+        const defaultMargin = window.innerWidth <= 1024 ? 70 : 96;
+        if (!sec) return defaultMargin;
         const parsed = parseFloat(getComputedStyle(sec).scrollMarginTop);
-        return Number.isFinite(parsed) && parsed > 0 ? parsed : 96;
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : defaultMargin;
     };
 
     const measureNavLink = (link) => {

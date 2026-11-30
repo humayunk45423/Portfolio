@@ -2414,7 +2414,18 @@
 
             .split-section {
                 min-height: auto;
-                padding: 4rem 0;
+                padding: 2.5rem 0;
+            }
+
+            #contact {
+                min-height: calc(100dvh - 66px);
+                padding-top: 1.25rem;
+                padding-bottom: 2.5rem;
+                scroll-margin-top: 70px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
             }
 
             .services-grid,
@@ -2426,10 +2437,6 @@
         }
 
         @media (max-width: 768px) {
-            #contact {
-                scroll-margin-top: 0;
-            }
-
             .contact-layout {
                 grid-template-columns: 1fr;
                 gap: 2rem;
