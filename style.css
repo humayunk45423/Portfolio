@@ -2331,11 +2331,16 @@
 
             .section-title {
                 text-align: left;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 1.5rem;
             }
 
             .section-title::after {
                 margin-left: 0;
                 margin-right: auto;
+                margin-top: 0.75rem;
             }
 
             .hero-grid {
@@ -2426,12 +2431,22 @@
                 padding: 2.5rem 0;
             }
 
+            #skills,
+            #projects,
+            #contact {
+                scroll-margin-top: 70px;
+                padding-top: 1.25rem;
+                box-sizing: border-box;
+            }
+
+            #skills,
+            #projects {
+                padding-bottom: 2.5rem;
+            }
+
             #contact {
                 min-height: calc(100dvh - 66px);
-                padding-top: 1.25rem;
                 padding-bottom: 2.5rem;
-                scroll-margin-top: 70px;
-                box-sizing: border-box;
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-start;

@@ -1248,7 +1248,7 @@
                 width: 100%;
             }
 
-            .section-title {
+            .explorer-header .section-title {
                 font-size: 1.85rem;
                 margin-bottom: 0.25rem;
                 text-align: center;
@@ -1257,7 +1257,7 @@
                 align-items: center;
             }
 
-            .section-title::after {
+            .explorer-header .section-title::after {
                 margin: 0.35rem auto 0;
             }
 
