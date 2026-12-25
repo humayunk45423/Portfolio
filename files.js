@@ -997,12 +997,9 @@ const SHQ_ASSET_ICONS = {
     'adobe-suite': 'assets/app-icons/adobe-suite.svg',
     'bcuninstaller': 'assets/app-icons/bcuninstaller.webp',
     'cdi': 'assets/app-icons/cdi.webp',
-    'cdm': 'assets/app-icons/cdm.webp',
     'cpuz-gpuz': 'assets/app-icons/cpuz-gpuz.svg',
     'cru': 'assets/app-icons/cru.webp',
     'directx': 'assets/app-icons/directx.svg',
-    'easeus-partition': 'assets/app-icons/easeus-partition.webp',
-    'easeus-recovery': 'assets/app-icons/easeus-recovery.webp',
     'everything': 'assets/app-icons/everything.webp',
     'fontlab': 'assets/app-icons/fontlab.webp',
     'foxit-pdf': 'assets/app-icons/foxit-pdf.webp',
@@ -1010,14 +1007,10 @@ const SHQ_ASSET_ICONS = {
     'google-photos-restorer': 'assets/app-icons/google-photos-restorer.svg',
     'hitmanpro': 'assets/app-icons/hitmanpro.webp',
     'hwinfo': 'assets/app-icons/hwinfo.webp',
-    'ooshutup10': 'assets/app-icons/ooshutup10.webp',
     'qbittorrent': 'assets/app-icons/qbittorrent.svg',
-    'revo': 'assets/app-icons/revo.webp',
-    'throttlestop-quickcpu': 'assets/app-icons/throttlestop-quickcpu.webp',
     'vcredist': 'assets/app-icons/vcredist.svg',
     'win-office-act': 'assets/app-icons/win-office-act.svg',
     'win10-menu': 'assets/app-icons/win10-menu.svg',
-    'win11-debloat-search': 'assets/app-icons/win11-debloat-search.svg',
     'winrar': 'assets/app-icons/winrar.webp',
     'wiztree': 'assets/app-icons/wiztree.webp'
 };
@@ -1072,7 +1065,7 @@ const SHQ_ICONS = {
 
 function getSoftwareIconHtml(item) {
     if (item && item.id && SHQ_ASSET_ICONS[item.id]) {
-        return `<img src="${SHQ_ASSET_ICONS[item.id]}" alt="" decoding="async">`;
+        return `<img src="${SHQ_ASSET_ICONS[item.id]}" alt="">`;
     }
     if (item && item.id && SHQ_ICONS[item.id]) {
         return SHQ_ICONS[item.id];
