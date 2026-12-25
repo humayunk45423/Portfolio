@@ -1095,6 +1095,13 @@ const SHQ_ICONS = {
     'foxit-pdf': `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#FF5F00"/><path d="M8.5 17.5V6.8H16.2V9.4H11.4V11.2H15.2V13.7H11.4V17.5H8.5Z" fill="#FFFFFF"/></svg>`
 };
 
+const SHQ_FULLBLEED_ICONS = new Set([
+    'avro', 'cdi', 'cdm', 'cpuz-gpuz', 'directx', 'easeus-partition', 'easeus-recovery',
+    'fontlab', 'foxit-pdf', 'godmode-creator', 'hwinfo', 'ooshutup10',
+    'productivity-macro', 'rustyfiles', 'vcredist', 'win-office-act',
+    'win10-menu', 'win11-debloat-search'
+]);
+
 function getSoftwareIconHtml(item) {
     if (item && item.id && SHQ_ASSET_ICONS[item.id]) {
         return `<img src="${SHQ_ASSET_ICONS[item.id]}" alt="">`;
@@ -1131,7 +1138,7 @@ function createCard(item) {
 
     card.innerHTML = `
         <div class="file-info">
-            <div class="file-icon">${getSoftwareIconHtml(item)}</div>
+            <div class="file-icon${item && SHQ_FULLBLEED_ICONS.has(item.id) ? ' is-fullbleed' : ''}">${getSoftwareIconHtml(item)}</div>
             <div class="file-meta">
                 <h3>${escapeHtml(itemName)}</h3>
                 <span>${escapeHtml(subLabel)}</span>
@@ -1257,7 +1264,7 @@ function showDetail(id, isFromPopstate = false) {
 
     let heroHtml = `
         <div class="detail-hero-info">
-            <div class="detail-icon">${getSoftwareIconHtml(item)}</div>
+            <div class="detail-icon${item && SHQ_FULLBLEED_ICONS.has(item.id) ? ' is-fullbleed' : ''}">${getSoftwareIconHtml(item)}</div>
             <h1>${escapeHtml(itemName)}</h1>
             <span class="version-badge">${escapeHtml(versionBadge)}</span>
         </div>
