@@ -992,6 +992,36 @@ function closeDropdown() {
     catDropdownBtn.setAttribute('aria-expanded', 'false');
 }
 
+// Real downloaded official software/company logo files in assets/app-icons/
+const SHQ_ASSET_ICONS = {
+    'adobe-suite': 'assets/app-icons/adobe-suite.svg',
+    'bcuninstaller': 'assets/app-icons/bcuninstaller.webp',
+    'cdi': 'assets/app-icons/cdi.webp',
+    'cdm': 'assets/app-icons/cdm.webp',
+    'cpuz-gpuz': 'assets/app-icons/cpuz-gpuz.svg',
+    'cru': 'assets/app-icons/cru.webp',
+    'directx': 'assets/app-icons/directx.svg',
+    'easeus-partition': 'assets/app-icons/easeus-partition.webp',
+    'easeus-recovery': 'assets/app-icons/easeus-recovery.webp',
+    'everything': 'assets/app-icons/everything.webp',
+    'fontlab': 'assets/app-icons/fontlab.webp',
+    'foxit-pdf': 'assets/app-icons/foxit-pdf.webp',
+    'glary': 'assets/app-icons/glary.webp',
+    'google-photos-restorer': 'assets/app-icons/google-photos-restorer.svg',
+    'hitmanpro': 'assets/app-icons/hitmanpro.webp',
+    'hwinfo': 'assets/app-icons/hwinfo.webp',
+    'ooshutup10': 'assets/app-icons/ooshutup10.webp',
+    'qbittorrent': 'assets/app-icons/qbittorrent.svg',
+    'revo': 'assets/app-icons/revo.webp',
+    'throttlestop-quickcpu': 'assets/app-icons/throttlestop-quickcpu.webp',
+    'vcredist': 'assets/app-icons/vcredist.svg',
+    'win-office-act': 'assets/app-icons/win-office-act.svg',
+    'win10-menu': 'assets/app-icons/win10-menu.svg',
+    'win11-debloat-search': 'assets/app-icons/win11-debloat-search.svg',
+    'winrar': 'assets/app-icons/winrar.webp',
+    'wiztree': 'assets/app-icons/wiztree.webp'
+};
+
 // Authentic, full-color official/company app logos inside theme-rimmed badges
 const SHQ_ICONS = {
     'avro': `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#DC2626"/><text x="12" y="17.2" text-anchor="middle" font-size="14.5" font-weight="900" fill="#FFFFFF" font-family="'Hind Siliguri', sans-serif">অ</text></svg>`,
@@ -1041,6 +1071,9 @@ const SHQ_ICONS = {
 };
 
 function getSoftwareIconHtml(item) {
+    if (item && item.id && SHQ_ASSET_ICONS[item.id]) {
+        return `<img src="${SHQ_ASSET_ICONS[item.id]}" alt="" decoding="async">`;
+    }
     if (item && item.id && SHQ_ICONS[item.id]) {
         return SHQ_ICONS[item.id];
     }
