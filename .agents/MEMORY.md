@@ -7,7 +7,7 @@ Persistent cross-session observation index for **Humayoun Kobir Portfolio & Soft
 - **Styles**: `style.css` (Core + Portfolio + Mobile Drawer), `files.css` (Software HQ Explorer).
 - **Scripts**: `script.js` (Navigation, Glider, Theme/Lang, Scroll Lock, Perf HUD), `files.js` (Explorer Grid, Search, Detail View, Lightbox), `sw.js` (Offline PWA Service Worker).
 - **Hosting & Security**: `vercel.json` (`cleanUrls: true`, security headers: `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `COOP`).
-- **Active Cache Version**: `v=64` (synchronized across `index.html`, `files.html`, `404.html`, and `sw.js`).
+- **Active Cache Version**: `v=65` (synchronized across `index.html`, `files.html`, `404.html`, and `sw.js`).
 
 ## Design Tokens & Layout Decisions
 - **Light Theme**: Teal gradient (`#165844` -> `#2a9d8f`), `--accent-ink: #ffffff`.
@@ -43,3 +43,4 @@ Persistent cross-session observation index for **Humayoun Kobir Portfolio & Soft
 - **2026-12-25 (`v=62`) [fix/software-hq]**: Replaced `autoruns.webp` (`256×256`) with the exact Windows 11 Sysinternals Autoruns skewed blue-window icon extracted from the user's image with smooth distance-based alpha matting and verified in Playwright.
 - **2026-12-25 (`v=63`) [fix/software-hq]**: Seeded center hole in `process-monitor.webp` alpha matting so the gear's inner bore is cleanly transparent in both Light and Dark themes. Verified in Playwright.
 - **2026-12-25 (`v=64`) [fix/software-hq]**: Eliminated the padding gap inside `.file-icon` and `.detail-icon` by adding `.is-fullbleed` edge-to-edge sizing (`width: 100%; height: 100%; object-fit: cover`) for square/rounded-square icons and scaling shaped icons to `84%`, plus trimmed outer screenshot bevels on `cdi.webp`, `cdm.webp`, and `directx.webp`. Verified in Playwright.
+- **2026-12-25 (`v=65`) [fix/software-hq]**: Removed `.is-fullbleed` clipping/oversizing and instead tightened `.file-icon` (`3rem × 3rem` with `2.35rem` icon) and `.detail-icon` (`72px × 72px` with `54px` icon) so every icon stays at its crisp natural size with a clean, compact border gap. Verified in Playwright.
