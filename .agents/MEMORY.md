@@ -7,7 +7,7 @@ Persistent cross-session observation index for **Humayoun Kobir Portfolio & Soft
 - **Styles**: `style.css` (Core + Portfolio + Mobile Drawer), `files.css` (Software HQ Explorer).
 - **Scripts**: `script.js` (Navigation, Glider, Theme/Lang, Scroll Lock, Perf HUD), `files.js` (Explorer Grid, Search, Detail View, Lightbox), `sw.js` (Offline PWA Service Worker).
 - **Hosting & Security**: `vercel.json` (`cleanUrls: true`, security headers: `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `COOP`).
-- **Active Cache Version**: `v=62` (synchronized across `index.html`, `files.html`, `404.html`, and `sw.js`).
+- **Active Cache Version**: `v=63` (synchronized across `index.html`, `files.html`, `404.html`, and `sw.js`).
 
 ## Design Tokens & Layout Decisions
 - **Light Theme**: Teal gradient (`#165844` -> `#2a9d8f`), `--accent-ink: #ffffff`.
@@ -41,3 +41,4 @@ Persistent cross-session observation index for **Humayoun Kobir Portfolio & Soft
 - **2026-12-25 (`v=60`) [fix/software-hq]**: Replaced `cdm.webp`, `cdi.webp`, and square `directx.webp` with exact 256px rounded-square user-provided official graphics; replaced `hitmanpro` with razor-sharp vector `hitmanpro.svg` matching `HitmanPro_x64.exe`; flipped `process-monitor.webp` to tilt left; and extracted the real 256×256 PNG icon directly from `OOSU10.exe` for `ooshutup10.webp`. Verified all 45 cards in Playwright.
 - **2026-12-25 (`v=61`) [fix/software-hq]**: Replaced `hitmanpro.svg` with `hitmanpro.webp` (`256×256`) extracted directly from the user's `HitmanPro_x64.exe` high-res graphic with smooth distance-based alpha matting and verified in Playwright.
 - **2026-12-25 (`v=62`) [fix/software-hq]**: Replaced `autoruns.webp` (`256×256`) with the exact Windows 11 Sysinternals Autoruns skewed blue-window icon extracted from the user's image with smooth distance-based alpha matting and verified in Playwright.
+- **2026-12-25 (`v=63`) [fix/software-hq]**: Seeded center hole in `process-monitor.webp` alpha matting so the gear's inner bore is cleanly transparent in both Light and Dark themes. Verified in Playwright.
