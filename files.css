@@ -72,6 +72,14 @@
             margin-top: 0.25rem;
         }
 
+        html[data-lang="bn"] .explorer-header .section-title,
+        html[data-lang="bn"] .files-layout .section-title {
+            line-height: 1.55;
+            padding-top: 0.12em;
+            padding-bottom: 0.08em;
+            margin-top: -0.2em;
+        }
+
         .controls-row {
             display: flex;
             align-items: center;

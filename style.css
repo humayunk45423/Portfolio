@@ -1739,6 +1739,47 @@
             border-radius: 2px
         }
 
+        /* Prevent Bengali ascender/descender (ি, ী, র্, ূ) clipping on gradient-clipped text without shifting layout */
+        html[data-lang="bn"] .section-title {
+            line-height: 1.55;
+            padding-top: 0.12em;
+            padding-bottom: 0.08em;
+            margin-top: -0.345em;
+        }
+
+        html[data-lang="bn"] .section-title::after {
+            margin-top: calc(1rem - 0.305em);
+        }
+
+        html[data-lang="bn"] #typing {
+            line-height: 1.55;
+            padding-top: 0.12em;
+            padding-bottom: 0.08em;
+            margin-top: -0.12em;
+        }
+
+        html[data-lang="bn"] .tag {
+            line-height: 1.55;
+            padding-top: 0.15em;
+            padding-bottom: 0.1em;
+            margin-top: -0.15em;
+            margin-bottom: -0.1em;
+        }
+
+        html[data-lang="bn"] .hero-copy h1,
+        html[data-lang="bn"] .hero-copy .hero-main-heading {
+            line-height: 1.35;
+            padding-top: 0.08em;
+            margin-top: -0.08em;
+        }
+
+        html[data-lang="bn"] .service-card h3,
+        html[data-lang="bn"] .project-content h3,
+        html[data-lang="bn"] .contact-info h3,
+        html[data-lang="bn"] .brand-text strong {
+            line-height: 1.42;
+        }
+
         .services-grid,
         .skills-grid {
             display: grid;
@@ -2339,6 +2380,10 @@
                 margin-left: 0;
                 margin-right: auto;
                 margin-top: 0.75rem;
+            }
+
+            html[data-lang="bn"] .section-title::after {
+                margin-top: calc(0.75rem - 0.305em);
             }
 
             .hero-grid {

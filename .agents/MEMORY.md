@@ -7,7 +7,7 @@ Persistent cross-session observation index for **Humayoun Kobir Portfolio & Soft
 - **Styles**: `style.css` (Core + Portfolio + Mobile Drawer), `files.css` (Software HQ Explorer).
 - **Scripts**: `script.js` (Navigation, Glider, Theme/Lang, Scroll Lock, Perf HUD), `files.js` (Explorer Grid, Search, Detail View, Lightbox), `sw.js` (Offline PWA Service Worker).
 - **Hosting & Security**: `vercel.json` (`cleanUrls: true`, security headers: `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `COOP`).
-- **Active Cache Version**: `v=49` (synchronized across `index.html`, `files.html`, `404.html`, and `sw.js`).
+- **Active Cache Version**: `v=50` (synchronized across `index.html`, `files.html`, `404.html`, and `sw.js`).
 
 ## Design Tokens & Layout Decisions
 - **Light Theme**: Teal gradient (`#165844` -> `#2a9d8f`), `--accent-ink: #ffffff`.
@@ -32,3 +32,4 @@ Persistent cross-session observation index for **Humayoun Kobir Portfolio & Soft
 ## Session Observations
 - **2026-12-25 (`v=48`) [audit/security]**: Integrated all 6 skills into `.agents/skills/`. Ran `scan_security.py` (all `innerHTML` sinks in `files.js` verified escaped via `escapeHtml()`/`escapeJsString()`), ran Playwright GStack `/qa` across desktop (`1440x900`) and mobile (`390x844`) for `/`, `/files.html`, `/404.html` (0 overflow, 0 missing alts, 0 console/page errors, 0 4xx), and hardened `vercel.json` with `Strict-Transport-Security` and `Cross-Origin-Opener-Policy`.
 - **2026-12-25 (`v=49`) [refactor/a11y/security]**: Expanded mobile tap hit-areas to `44x44px` via `::before` (`inset: -6px`) on `.hamburger-btn`, `.copy-btn`, and `.photo-viewer-btn` with zero visual change; scoped `user-select: none` to interactive controls only; replaced all inline `onclick` attributes in `index.html`, `files.html`, `script.js`, and `files.js` with delegated event listeners; verified all flows in Playwright QA.
+- **2026-12-25 (`v=50`) [fix/typography]**: Fixed Bengali (`Hind Siliguri`) ascender/descender clipping on `background-clip: text` elements (`.section-title`, `#typing`, `.tag`, hero & card headings) under `html[data-lang="bn"]` using `line-height: 1.55` + compensating negative margins so section spacing and card positions remain unchanged.
