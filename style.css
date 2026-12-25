@@ -94,25 +94,23 @@
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            user-select: none;
-            -webkit-user-select: none;
             -webkit-user-drag: none;
             text-rendering: optimizeSpeed;
         }
 
-        p,
-        h1,
-        h2,
-        h3,
-        h4,
-        li,
-        .lead,
-        .project-card p,
-        .service-card p,
-        .method-text span,
-        .contact-info p {
-            user-select: text;
-            -webkit-user-select: text;
+        button,
+        .btn,
+        .nav a,
+        .nav-expand-link,
+        .hamburger-btn,
+        .toggle-pill,
+        .pill,
+        .filter-pill,
+        .photo-viewer-btn,
+        .copy-btn,
+        .mark {
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         :focus-visible {
@@ -2893,6 +2891,15 @@
                 height: 2rem;
                 font-size: 0.8rem;
                 flex: 0 0 2rem;
+            }
+
+            /* Expand mobile tap targets to >= 44x44px invisibly */
+            .hamburger-btn::before,
+            .copy-btn::before,
+            .photo-viewer-btn::before {
+                content: "";
+                position: absolute;
+                inset: -6px;
             }
 
             .copy-btn::after {

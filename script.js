@@ -1485,6 +1485,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
     // 8. Copy to Clipboard Utility with Safe Fallback
     // =========================================================================
+    // Delegated click handler for contact copy buttons
+    document.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('.copy-btn[data-copy]');
+        if (copyBtn) {
+            e.preventDefault();
+            window.copyContact(copyBtn.getAttribute('data-copy'), copyBtn);
+        }
+    });
+
     window.copyContact = (text, btn) => {
         const updateBtnUi = () => {
             if (!btn) return;
@@ -2193,7 +2202,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hudEl.innerHTML = `
                 <div class="hud-header">
                     <span>⚡ Antigravity Governor</span>
-                    <span style="font-size:0.75rem; opacity:0.8; cursor:pointer;" onclick="this.closest('#perfGovernorHud').remove(); sessionStorage.removeItem('perf-debug-hud');">✕</span>
+                    <span style="font-size:0.75rem; opacity:0.8; cursor:pointer;" data-hud-close>✕</span>
                 </div>
                 <div class="hud-row">
                     <span class="hud-label">FPS Target:</span>
@@ -2222,6 +2231,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
             document.body.appendChild(hudEl);
+            const closeBtn = hudEl.querySelector('[data-hud-close]');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    hudEl.remove();
+                    sessionStorage.removeItem('perf-debug-hud');
+                });
+            }
 
             hudEl.querySelectorAll('.hud-tier-btn').forEach(btn => {
                 btn.addEventListener('click', () => {

@@ -1068,7 +1068,7 @@ function renderExplorer() {
                     <i class="fa-solid fa-magnifying-glass empty-icon"></i>
                     <h3>${isBn ? 'কোনো টুল বা স্ক্রিপ্ট পাওয়া যায়নি' : 'No tools or scripts found'}</h3>
                     <p>${isBn ? `"${escapeHtml(query)}" এর সাথে কোনো ফলাফল মেলেনি। অনুগ্রহ করে অন্য কোনো কিওয়ার্ড বা ক্যাটাগরি দিয়ে চেষ্টা করুন।` : `No results match "${escapeHtml(query)}". Try searching for a different keyword or category.`}</p>
-                    <button class="empty-clear-btn" onclick="clearSearch()">${isBn ? 'সার্চ মুছুন' : 'Clear Search'}</button>
+                    <button type="button" class="empty-clear-btn" data-action="clear-search">${isBn ? 'সার্চ মুছুন' : 'Clear Search'}</button>
                 </div>
             </div>
         `;
@@ -1238,7 +1238,7 @@ function safeAssetUrl(url) {
                     <span class="doc-key-label"><i class="fa-solid fa-key"></i> ${escapeHtml(copyLabelText)}</span>
                     <code class="doc-key-code">${escapeHtml(item.copyText)}</code>
                 </div>
-                <button class="doc-key-copy-btn" data-copy="${escapeHtml(item.copyText)}" onclick="doCopy(this.getAttribute('data-copy'))">
+                <button type="button" class="doc-key-copy-btn" data-copy="${escapeHtml(item.copyText)}">
                     <i class="fa-solid fa-copy"></i> ${copyBtnText}
                 </button>
             </div>
@@ -1257,7 +1257,7 @@ function safeAssetUrl(url) {
                     <div class="code-box">
                         <code>${escapeHtml(cmd.code)}</code>
                     </div>
-                    <button class="code-copy-btn" data-copy="${escapeHtml(cmd.code)}" onclick="doCopy(this.getAttribute('data-copy'))">
+                    <button type="button" class="code-copy-btn" data-copy="${escapeHtml(cmd.code)}">
                         <i class="fa-solid fa-copy"></i> ${isBn ? 'কমান্ড কপি' : 'Copy Command'}
                     </button>
                 </div>
@@ -1272,7 +1272,7 @@ function safeAssetUrl(url) {
                 <div class="code-box">
                     <code>${escapeHtml(item.content)}</code>
                 </div>
-                <button class="code-copy-btn" onclick="doCopy('${escapeJsString(item.content)}')">
+                <button type="button" class="code-copy-btn" data-copy="${escapeHtml(item.content)}">
                     <i class="fa-solid fa-copy"></i> ${isBn ? 'কোড কপি' : 'Copy Code'}
                 </button>
             </div>
@@ -1282,7 +1282,7 @@ function safeAssetUrl(url) {
     bodyHtml += `</div>`;
 
     detailContent.innerHTML = `
-        <button class="back-btn" onclick="hideDetail()" aria-label="Back to Explorer Grid">
+        <button type="button" class="back-btn" data-action="hide-detail" aria-label="Back to Explorer Grid">
             <i class="fa-solid fa-arrow-left"></i> ${shqTranslations[currentLang] && shqTranslations[currentLang].btn_back_explorer ? shqTranslations[currentLang].btn_back_explorer : (currentLang === 'bn' ? 'ভান্ডারে ফিরে যান' : 'Back to Explorer')}
         </button>
         <div class="detail-grid">
@@ -1868,12 +1868,25 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     });
 
-    // Close dropdown on outside click
+    // Close dropdown on outside click + delegated Software HQ actions
     document.addEventListener('click', (e) => {
         if (catDropdownMenu && catDropdownMenu.classList.contains('show')) {
             if (!catDropdownMenu.contains(e.target) && !catDropdownBtn.contains(e.target)) {
                 closeDropdown();
             }
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+            const action = actionBtn.getAttribute('data-action');
+            if (action === 'clear-search') clearSearch();
+            else if (action === 'hide-detail') hideDetail();
+            return;
+        }
+
+        const copyBtn = e.target.closest('.doc-key-copy-btn[data-copy], .code-copy-btn[data-copy]');
+        if (copyBtn) {
+            doCopy(copyBtn.getAttribute('data-copy'));
         }
     });
 
@@ -2075,7 +2088,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hudEl.innerHTML = `
                 <div class="hud-header">
                     <span>⚡ Antigravity Governor</span>
-                    <span style="font-size:0.75rem; opacity:0.8; cursor:pointer;" onclick="this.closest('#perfGovernorHud').remove(); sessionStorage.removeItem('perf-debug-hud');">✕</span>
+                    <span style="font-size:0.75rem; opacity:0.8; cursor:pointer;" data-hud-close>✕</span>
                 </div>
                 <div class="hud-row">
                     <span class="hud-label">FPS Target:</span>
@@ -2104,6 +2117,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
             document.body.appendChild(hudEl);
+            const closeBtn = hudEl.querySelector('[data-hud-close]');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    hudEl.remove();
+                    sessionStorage.removeItem('perf-debug-hud');
+                });
+            }
 
             hudEl.querySelectorAll('.hud-tier-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
