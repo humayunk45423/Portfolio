@@ -19,3 +19,7 @@ yarn-error.log*
 # Antigravity IDE Scratch
 .gemini/
 scratch/
+
+# Python Bytecode
+__pycache__/
+*.pyc

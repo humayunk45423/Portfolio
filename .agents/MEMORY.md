@@ -1,0 +1,33 @@
+# Project Memory (`claude-mem`)
+
+Persistent cross-session observation index for **Humayoun Kobir Portfolio & Software HQ**.
+
+## Architecture & Key Files
+- **Pages**: `index.html` (Portfolio), `files.html` (Software HQ Explorer), `404.html` (Fallback).
+- **Styles**: `style.css` (Core + Portfolio + Mobile Drawer), `files.css` (Software HQ Explorer).
+- **Scripts**: `script.js` (Navigation, Glider, Theme/Lang, Scroll Lock, Perf HUD), `files.js` (Explorer Grid, Search, Detail View, Lightbox), `sw.js` (Offline PWA Service Worker).
+- **Hosting & Security**: `vercel.json` (`cleanUrls: true`, security headers: `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `COOP`).
+- **Active Cache Version**: `v=48` (synchronized across `index.html`, `files.html`, `404.html`, and `sw.js`).
+
+## Design Tokens & Layout Decisions
+- **Light Theme**: Teal gradient (`#165844` -> `#2a9d8f`), `--accent-ink: #ffffff`.
+- **Dark Theme**: Amber/Gold gradient (`#ff7a00` -> `#ffba00`), `--accent-ink: #000000`.
+- **Mobile Navigation (`<= 1024px`)**:
+  - Fixed header (`66px`), `.nav-wrap` locked to `border-radius: 28px` across open/close states.
+  - Hamburger morphs smoothly (`0.44s` open / `0.46s` close) synchronized with drawer expand/collapse.
+  - Drawer contact icons (`.nav-expand-contacts .method-icon`) use `--vibrant-gradient` fill + `--accent-ink` glyph.
+- **Mobile Sections (`#skills`, `#projects`, `#contact`)**:
+  - `scroll-margin-top: 70px`, `padding-top: 1.25rem`, left-aligned `.section-title` and `::after` bar.
+  - `#contact` uses `min-height: calc(100dvh - 66px)` so it scrolls cleanly under the navbar.
+  - `.service-icon` matches `.project-visual-icon` (`2.4rem × 2.4rem`, `0.75rem` radius, left-aligned).
+
+## Installed Workspace Skills (`.agents/skills/`)
+1. `superpowers` (`obra/superpowers`) — Engineering discipline, TDD, systematic debugging, verification-before-completion.
+2. `frontend-design` (`anthropics/claude-plugins-official`) — Intentional typography, palette, layout, and anti-cliché UI polish.
+3. `code-review` (`anthropics/claude-plugins-official`) — High-signal diff review for bugs, regressions, and rule compliance.
+4. `security-guidance` (`anthropics/claude-plugins-official`) — Automated `patterns.py` scanner (`scripts/scan_security.py`) + web security checklist.
+5. `claude-mem` (`thedotmack/claude-mem`) — Cross-session memory index and 3-step lookup workflow.
+6. `gstack` (`garrytan/gstack`) — Sprint lifecycle (`/office-hours`, `/plan-*-review`, `/review`, `/qa`, `/ship`).
+
+## Session Observations
+- **2026-12-25 (`v=48`) [audit/security]**: Integrated all 6 skills into `.agents/skills/`. Ran `scan_security.py` (all `innerHTML` sinks in `files.js` verified escaped via `escapeHtml()`/`escapeJsString()`), ran Playwright GStack `/qa` across desktop (`1440x900`) and mobile (`390x844`) for `/`, `/files.html`, `/404.html` (0 overflow, 0 missing alts, 0 console/page errors, 0 4xx), and hardened `vercel.json` with `Strict-Transport-Security` and `Cross-Origin-Opener-Policy`.
