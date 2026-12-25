@@ -347,18 +347,27 @@
             width: 3.5rem;
             height: 3.5rem;
             flex-shrink: 0;
-            background: var(--vibrant-gradient);
+            background: var(--surface2);
+            border: 1px solid var(--line);
             border-radius: 1.15rem;
             display: grid;
             place-items: center;
             font-size: 1.5rem;
-            color: var(--accent-ink);
-            box-shadow: 0 8px 20px -5px var(--soft);
+            color: var(--accent);
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
             transition: all 0.4s var(--bezier);
         }
 
+        .file-icon svg {
+            width: 1.95rem;
+            height: 1.95rem;
+            display: block;
+        }
+
         .file-card:hover .file-icon {
-            transform: scale(1.1) rotate(5deg);
+            transform: scale(1.08) rotate(3deg);
+            border-color: var(--accent-line);
+            box-shadow: 0 10px 24px -4px var(--soft);
         }
 
         .file-meta {
@@ -449,14 +458,21 @@
             width: 80px;
             height: 80px;
             flex-shrink: 0;
-            background: var(--vibrant-gradient);
-            color: var(--accent-ink);
+            background: var(--surface2);
+            border: 1px solid var(--line);
+            color: var(--accent);
             border-radius: 1.75rem;
             display: grid;
             place-items: center;
             font-size: 2.2rem;
-            box-shadow: 0 20px 40px var(--soft);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
             margin: 0 auto 0.5rem;
+        }
+
+        .detail-icon svg {
+            width: 44px;
+            height: 44px;
+            display: block;
         }
 
         .detail-hero-info h1 {
@@ -1398,6 +1414,11 @@
                 border-radius: 0.85rem;
             }
 
+            .file-icon svg {
+                width: 1.6rem;
+                height: 1.6rem;
+            }
+
             .file-meta h3 {
                 font-size: 0.85rem;
                 line-height: 1.2;
@@ -1438,6 +1459,11 @@
                 font-size: 1.75rem;
                 border-radius: 1.25rem;
                 margin-bottom: 0.5rem;
+            }
+
+            .detail-icon svg {
+                width: 36px;
+                height: 36px;
             }
 
             .detail-hero-info h1 {
