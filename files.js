@@ -1030,7 +1030,7 @@ const SHQ_ASSET_ICONS = {
     'glary': 'assets/app-icons/glary.webp',
     'goodbyedpi': 'assets/app-icons/goodbyedpi.webp',
     'google-photos-restorer': 'assets/app-icons/google-photos-restorer.svg',
-    'hitmanpro': 'assets/app-icons/hitmanpro.webp',
+    'hitmanpro': 'assets/app-icons/hitmanpro.svg',
     'hwinfo': 'assets/app-icons/hwinfo.webp',
     'ooshutup10': 'assets/app-icons/ooshutup10.webp',
     'pic-recovery': 'assets/app-icons/pic-recovery.webp',
