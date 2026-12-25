@@ -1,11 +1,11 @@
         /* ─── Theme-Aware Win11 Rounded Cursor Icon ─── */
         :root {
-            --shq-cursor-fill: #ffffff;
+            --shq-cursor-fill: #111827;
             --shq-cursor-stroke: #111827;
         }
 
         html[data-theme="dark"] {
-            --shq-cursor-fill: #09090b;
+            --shq-cursor-fill: #ffffff;
             --shq-cursor-stroke: #ffffff;
         }
 

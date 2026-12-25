@@ -96,6 +96,9 @@ const categoryList = [
 // Complete Bengali Translations for All Tool Documentations & Commands
 // =========================================================================
 const documentationTranslations = {
+    "rustyfiles": {
+        "readme_bn": "## ওভারভিউ\nRustyFiles হলো Windows এবং macOS-এর জন্য Rust ভাষায় তৈরি একটি ফ্রি ও ওপেন-সোর্স ফাইল ম্যানেজার যা কখনো হ্যাং বা ফ্রিজ হয় না — ১,০০,০০০ ফাইলের ফোল্ডারও এক সেকেন্ডের পাঁচ ভাগের এক ভাগ সময়ে খুলে ফেলে।\n\n## মূল সুবিধাসমূহ\n- সহজ ফাইল ম্যানেজমেন্টের জন্য ট্যাব ও ডুয়াল-পেন ব্রাউজিং।\n- ZIP, RAR, 7z আর্কাইভ সাধারণ ফোল্ডারের মতোই সরাসরি খোলা যায়।\n- DirectLook-এর মাধ্যমে তাৎক্ষণিক Quick Look-স্টাইল ফাইল প্রিভিউ।"
+    },
     "avro": {
         "readme_bn": "## ওভারভিউ\nসম্পূর্ণ ইউনিকোড এবং এএনএসআই (ANSI) টাইপিং সমর্থনকারী আদর্শ বাংলা ফোনেটিক কীবোর্ড সফটওয়্যার।"
     },
@@ -337,6 +340,22 @@ const fileData = [
         ],
         keywords: "qbittorrent foss torrent client clean no ads open source bittorrent p2p libtorrent fast client",
         readme: "## Overview\nqBittorrent is an ad-free, open-source BitTorrent client aimed at providing a clean alternative to µTorrent and proprietary software.\n\n## Key Advantages\n- Clean, polished µTorrent-like user interface without ads or bundled junk.\n- Integrated search engine and RSS feed reader.\n- Sequential downloading (watch while downloading).\n- Advanced IP filtering and bandwidth scheduling."
+    },
+    {
+        id: "rustyfiles",
+        name: "RustyFiles",
+        category: "utilities",
+        badge: "Fast Rust File Manager",
+        name_bn: "রাস্টিফাইলস (RustyFiles)",
+        badge_bn: "দ্রুতগতির রাস্ট ফাইল ম্যানেজার",
+        icon: "fa-solid fa-folder-open",
+        path: "https://rustyfiles.com/",
+        links: [
+            { label: "Official Website", label_bn: "অফিসিয়াল ওয়েবসাইট", url: "https://rustyfiles.com/", icon: "fa-solid fa-globe", primary: true },
+            { label: "GitHub Repository", label_bn: "গিটহাব রিপোজিটরি", url: "https://github.com/gelenmedya/rustyfiles", icon: "fa-brands fa-github" }
+        ],
+        keywords: "rustyfiles file manager explorer finder rust tabs dual pane archive directlook quick look fast windows macos",
+        readme: "## Overview\nRustyFiles is a free, open-source file manager for Windows and macOS written in Rust that never freezes — opening 100,000-file folders in under a fifth of a second.\n\n## Key Features\n- Tabs and dual-pane browsing for effortless file operations.\n- Open archives (ZIP, RAR, 7z) directly like regular folders.\n- Instant Quick Look-style previews with DirectLook."
     },
     {
         id: "vcredist",
@@ -1003,8 +1022,8 @@ const SHQ_ASSET_ICONS = {
     'cpuz-gpuz': 'assets/app-icons/cpuz-gpuz.svg',
     'cru': 'assets/app-icons/cru.webp',
     'directx': 'assets/app-icons/directx.webp',
-    'easeus-partition': 'assets/app-icons/easeus-partition.webp',
-    'easeus-recovery': 'assets/app-icons/easeus-recovery.webp',
+    'easeus-partition': 'assets/app-icons/easeus-partition.svg',
+    'easeus-recovery': 'assets/app-icons/easeus-recovery.svg',
     'everything': 'assets/app-icons/everything.webp',
     'fontlab': 'assets/app-icons/fontlab.webp',
     'foxit-pdf': 'assets/app-icons/foxit-pdf.webp',
@@ -1019,6 +1038,7 @@ const SHQ_ASSET_ICONS = {
     'process-monitor': 'assets/app-icons/process-monitor.webp',
     'qbittorrent': 'assets/app-icons/qbittorrent.svg',
     'revo': 'assets/app-icons/revo.webp',
+    'rustyfiles': 'assets/app-icons/rustyfiles.svg',
     'throttlestop-quickcpu': 'assets/app-icons/throttlestop-quickcpu.webp',
     'vcredist': 'assets/app-icons/vcredist.svg',
     'win-office-act': 'assets/app-icons/win-office-act.svg',
